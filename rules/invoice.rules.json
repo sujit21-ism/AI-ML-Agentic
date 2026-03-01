@@ -1,0 +1,72 @@
+{
+  "fields": {
+    "invoice_number": {
+      "patterns": [
+        "(?i)invoice\\s*(?:number|no\\.?|#)\\s*[:\\-]?\\s*([A-Z0-9\\-/]+)",
+        "(?i)(\\binv\\b\\s*[:\\-]?\\s*[A-Z0-9\\-/]+)"
+      ],
+      "type": "string",
+      "confidence": 0.96
+    },
+    "invoice_date": {
+      "patterns": [
+        "(?i)invoice\\s*date\\s*[:\\-]?\\s*([0-9]{1,4}[\\-/][0-9]{1,2}[\\-/][0-9]{2,4})",
+        "(?i)date\\s*[:\\-]?\\s*([0-9]{1,4}[\\-/][0-9]{1,2}[\\-/][0-9]{2,4})"
+      ],
+      "type": "date",
+      "confidence": 0.9
+    },
+    "vendor_name": {
+      "patterns": [
+        "(?im)^(?:vendor|seller|from)\\s*[:\\-]\\s*(.+)$"
+      ],
+      "type": "string",
+      "confidence": 0.8
+    },
+    "buyer_name": {
+      "patterns": [
+        "(?im)^(?:bill\\s*to|buyer|customer|to)\\s*[:\\-]\\s*(.+)$"
+      ],
+      "type": "string",
+      "confidence": 0.8
+    },
+    "subtotal": {
+      "patterns": [
+        "(?i)sub\\s*total\\s*[:\\-]?\\s*([0-9,]+(?:\\.[0-9]{1,2})?)"
+      ],
+      "type": "number",
+      "confidence": 0.86
+    },
+    "tax_amount": {
+      "patterns": [
+        "(?i)(?:tax|vat|gst)\\s*[:\\-]?\\s*([0-9,]+(?:\\.[0-9]{1,2})?)"
+      ],
+      "type": "number",
+      "confidence": 0.85
+    },
+    "total_amount": {
+      "patterns": [
+        "(?i)(?:grand\\s*total|total\\s*due|total)\\s*[:\\-]?\\s*\\$?\\s*([0-9,]+(?:\\.[0-9]{1,2})?)"
+      ],
+      "type": "number",
+      "confidence": 0.93
+    },
+    "currency": {
+      "patterns": [
+        "(?i)currency\\s*[:\\-]?\\s*([A-Z]{3})",
+        "(?i)\\b(USD|EUR|GBP|INR|AED|JPY|CAD|AUD)\\b"
+      ],
+      "type": "string",
+      "confidence": 0.78,
+      "default": "USD",
+      "default_confidence": 0.4
+    },
+    "due_date": {
+      "patterns": [
+        "(?i)due\\s*date\\s*[:\\-]?\\s*([0-9]{1,4}[\\-/][0-9]{1,2}[\\-/][0-9]{2,4})"
+      ],
+      "type": "date",
+      "confidence": 0.86
+    }
+  }
+}

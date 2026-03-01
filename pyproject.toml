@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-doc-mcp"
+version = "0.1.0"
+description = "Open-source MCP-based document extraction pipeline with pluggable OCR providers."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "mcp>=1.5.0",
+  "pydantic>=2.6.0",
+  "jsonschema>=4.21.0",
+  "Pillow>=10.2.0",
+  "pytesseract>=0.3.10",
+  "pdf2image>=1.17.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

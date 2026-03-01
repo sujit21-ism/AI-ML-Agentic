@@ -1,0 +1,46 @@
+{
+  "fields": {
+    "id_number": {
+      "patterns": [
+        "(?i)(?:id\\s*(?:number|no\\.?|#)|document\\s*no\\.?|passport\\s*no\\.?)\\s*[:\\-]?\\s*([A-Z0-9\\-]+)"
+      ],
+      "type": "string",
+      "confidence": 0.95
+    },
+    "full_name": {
+      "patterns": [
+        "(?im)^(?:name|full\\s*name)\\s*[:\\-]\\s*(.+)$"
+      ],
+      "type": "string",
+      "confidence": 0.88
+    },
+    "date_of_birth": {
+      "patterns": [
+        "(?i)(?:dob|date\\s*of\\s*birth|birth\\s*date)\\s*[:\\-]?\\s*([0-9]{1,4}[\\-/][0-9]{1,2}[\\-/][0-9]{2,4})"
+      ],
+      "type": "date",
+      "confidence": 0.85
+    },
+    "issue_date": {
+      "patterns": [
+        "(?i)(?:issue\\s*date|date\\s*of\\s*issue)\\s*[:\\-]?\\s*([0-9]{1,4}[\\-/][0-9]{1,2}[\\-/][0-9]{2,4})"
+      ],
+      "type": "date",
+      "confidence": 0.82
+    },
+    "expiry_date": {
+      "patterns": [
+        "(?i)(?:expiry\\s*date|expiration\\s*date|valid\\s*until)\\s*[:\\-]?\\s*([0-9]{1,4}[\\-/][0-9]{1,2}[\\-/][0-9]{2,4})"
+      ],
+      "type": "date",
+      "confidence": 0.86
+    },
+    "address": {
+      "patterns": [
+        "(?im)^address\\s*[:\\-]\\s*(.+)$"
+      ],
+      "type": "string",
+      "confidence": 0.72
+    }
+  }
+}

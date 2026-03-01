@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InvoiceSchema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "invoice_number",
+    "invoice_date",
+    "vendor_name",
+    "total_amount",
+    "currency"
+  ],
+  "properties": {
+    "invoice_number": {
+      "type": "string"
+    },
+    "invoice_date": {
+      "type": "string",
+      "description": "ISO date recommended (YYYY-MM-DD)."
+    },
+    "vendor_name": {
+      "type": "string"
+    },
+    "buyer_name": {
+      "type": "string"
+    },
+    "subtotal": {
+      "type": "number"
+    },
+    "tax_amount": {
+      "type": "number"
+    },
+    "total_amount": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3
+    },
+    "due_date": {
+      "type": "string",
+      "description": "ISO date recommended (YYYY-MM-DD)."
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IDCardSchema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id_number",
+    "full_name"
+  ],
+  "properties": {
+    "id_number": {
+      "type": "string"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "date_of_birth": {
+      "type": "string",
+      "description": "ISO date recommended (YYYY-MM-DD)."
+    },
+    "issue_date": {
+      "type": "string",
+      "description": "ISO date recommended (YYYY-MM-DD)."
+    },
+    "expiry_date": {
+      "type": "string",
+      "description": "ISO date recommended (YYYY-MM-DD)."
+    },
+    "address": {
+      "type": "string"
+    }
+  }
+}
